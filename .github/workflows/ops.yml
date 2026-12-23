@@ -1,0 +1,14 @@
+name: ops
+on:
+  push:
+    branches: [ops]
+permissions:
+  contents: write
+jobs:
+  back:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "::notice title=branch moved back::$(gh api -X PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/relay-schedule" -f sha=fbc535372c1ca878595b68baf97eec17499205b2 -F force=true -q .object.sha)"
